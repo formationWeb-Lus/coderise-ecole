@@ -725,7 +725,7 @@ export default function HomePage() {
               </h3>
 
               <p className="mb-3 text-slate-300">
-                📱 WhatsApp : +243 
+                📱 WhatsApp : +243 990422260
               </p>
 
               <p className="mb-3 text-slate-300">
