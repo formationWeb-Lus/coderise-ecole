@@ -96,7 +96,7 @@ export default function HomePage() {
         </div>
       </header>
 
-      {/* HERO */}
+      
       <main>
         <section className="
           min-h-[calc(100vh-90px)]
@@ -725,11 +725,11 @@ export default function HomePage() {
               </h3>
 
               <p className="mb-3 text-slate-300">
-                📱 WhatsApp : +243 995271831
+                📱 WhatsApp : +243 
               </p>
 
               <p className="mb-3 text-slate-300">
-                ✉ africoms879@gmail.com
+                ✉ clovisanglo@gmail.com
               </p>
 
               <p className="text-slate-300">
