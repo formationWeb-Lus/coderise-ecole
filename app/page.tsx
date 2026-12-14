@@ -1,769 +1,481 @@
+
 "use client";
 
-import Image from "next/image";
+import { useState } from "react";
 import Link from "next/link";
+import "./style.css";
+
+const languageActivities = [
+  {
+    title: "Anglais pour enfants",
+    category: "ENGLISH FOR CHILDREN",
+    description:
+      "Un apprentissage de l'anglais adapté aux enfants, avec des méthodes simples, interactives et amusantes.",
+    image: "/images/anglophonyscool.jpeg",
+    link: "/formations/anglais-enfants",
+  },
+  {
+    title: "English Center",
+    category: "ENGLISH TRAINING",
+    description:
+      "Développez votre anglais pour mieux communiquer, étudier et saisir de nouvelles opportunités professionnelles.",
+    image: "/images/aonglophonycente.jpeg",
+    link: "/formations/english-center",
+  },
+  {
+    title: "Langues nationales et culture",
+    category: "NATIONAL LANGUAGES",
+    description:
+      "Découvrez les langues nationales, valorisez notre patrimoine culturel et facilitez la communication.",
+    image: "/images/languenationale.jpeg",
+    link: "/formations/langues-nationales",
+  },
+];
+
+const computerActivities = [
+  {
+    title: "Informatique bureautique",
+    category: "OFFICE AUTOMATION",
+    description:
+      "Maîtrisez Word, Excel, PowerPoint et les outils numériques essentiels pour vos études et votre travail.",
+    image: "/images/center.png",
+    link: "/formations/informatique-bureautique",
+  },
+  {
+    title: "Programmation Web",
+    category: "WEB DEVELOPMENT",
+    description:
+      "Apprenez à créer des sites web modernes avec HTML, CSS, JavaScript et les technologies du web.",
+    image: "/images/informatique.png",
+    link: "/formations/programmation-web",
+  },
+  {
+    title: "Développement logiciel",
+    category: "SOFTWARE DEVELOPMENT",
+    description:
+      "Découvrez la programmation et apprenez à concevoir des applications et des solutions informatiques.",
+    image: "/images/informatiqu.png",
+    link: "/formations/developpement-logiciel",
+  },
+];
 
 export default function HomePage() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+  };
+
   return (
-    <div className="min-h-screen bg-[#ffffff] text-[#071b43] font-['IBM_Plex_Sans',system-ui,sans-serif]">
-      {/* HEADER / BANNIÈRE DE PAIEMENT & INSCRIPTION */}
-      <section className="bg-[#ed1c24] text-white">
-        <div
-          className="
-            max-w-[1240px]
-            mx-auto
-            px-6
-            py-4
-            flex
-            flex-col
-            md:flex-row
-            items-center
-            justify-between
-            gap-4
-          "
+    <main>
+      {/* ==================================
+          NAVIGATION
+      ================================== */}
+
+      <header className="navbar">
+        <Link href="/" className="logo" onClick={closeMenu}>
+          <span className="logo-icon">A</span>
+          <span>
+            ANGLOPHONY
+            <strong>DRC</strong>
+          </span>
+        </Link>
+
+        {/* BOUTON HAMBURGER MOBILE */}
+
+        <button
+          type="button"
+          className={`menu-toggle ${menuOpen ? "active" : ""}`}
+          onClick={() => setMenuOpen((previous) => !previous)}
+          aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+          aria-expanded={menuOpen}
+          aria-controls="main-navigation"
         >
-          <div>
-            <h2 className="text-2xl font-extrabold tracking-tight">
-              🎓 Programme d'Anglais en 2 Niveaux — Devenez Bilingue
-            </h2>
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
 
-            <p className="mt-1 font-medium text-slate-100">
-              Frais d'inscription : <span className="font-extrabold underline">20 USD</span> | Mensualité : <span className="font-extrabold underline">50 USD / mois</span>
-            </p>
+        {/* LIENS DE NAVIGATION */}
 
-            <p className="text-sm mt-1 text-slate-200">
-              ⏳ Total à régler pour commencer : <span className="font-bold text-yellow-300">70 USD</span> (20$ Inscription + 50$ Premier Mois)
-            </p>
-          </div>
+        <nav
+          id="main-navigation"
+          className={`nav-links ${menuOpen ? "open" : ""}`}
+        >
+          <Link href="/" onClick={closeMenu}>
+            Accueil
+          </Link>
+
+          <Link href="#langues" onClick={closeMenu}>
+            Langues
+          </Link>
+
+          <Link href="#informatique" onClick={closeMenu}>
+            Informatique
+          </Link>
+
+          <Link href="#formations" onClick={closeMenu}>
+            Formations
+          </Link>
+
+          <Link href="/inscription" onClick={closeMenu}>
+            Inscription
+          </Link>
+
+          <Link href="/actualites" onClick={closeMenu}>
+            Cultures
+          </Link>
+
+          <Link href="#contact" onClick={closeMenu}>
+            Contact
+          </Link>
+
+          {/* BOUTON REJOIGNEZ-NOUS MOBILE */}
 
           <Link
-            href="/register"
-            className="
-              bg-[#071b43]
-              text-white
-              px-8
-              py-4
-              rounded-lg
-              font-bold
-              hover:bg-[#174ea6]
-              transition
-              whitespace-nowrap
-              shadow-md
-            "
+            href="#contact"
+            className="mobile-nav-button"
+            onClick={closeMenu}
           >
-            S'inscrire toi maintenant
+            Rejoignez-nous
+          </Link>
+        </nav>
+
+        {/* BOUTON REJOIGNEZ-NOUS DESKTOP */}
+
+        <Link href="#contact" className="nav-button">
+          Rejoignez-nous
+        </Link>
+      </header>
+
+      {/* ==================================
+          HERO 1 : LANGUES
+      ================================== */}
+
+      <section
+        className="hero"
+        style={{
+          backgroundImage:
+            "linear-gradient(90deg, rgba(4, 18, 48, 0.88), rgba(4, 18, 48, 0.30)), url('/images/hero.jpeg')",
+        }}
+        id="langues"
+      >
+        <div className="hero-content">
+          <span className="hero-label">ANGLOPHONY DRC</span>
+
+          <div className="hero-buttons">
+            <Link href="#formations" className="primary-button">
+              Découvrir nos formations
+            </Link>
+
+            <Link href="#contact" className="secondary-button">
+              Nous contacter
+            </Link>
+          </div>
+
+          <div className="hero-stat">
+            <strong>ÉDUCATION · LANGUES · CULTURE</strong>
+            <span>Des compétences pour un avenir meilleur.</span>
+          </div>
+        </div>
+      </section>
+
+      {/* ==================================
+          PRESENTATION LANGUES
+      ================================== */}
+
+      <section className="intro-section">
+        <div className="intro-image">
+          <img
+            src="/images/hero.jpeg"
+            alt="Activités éducatives d'Anglophony DRC"
+          />
+
+          <div className="image-caption">
+            <strong>ANGLOPHONY DRC</strong>
+            <span>Apprendre aujourd'hui, réussir demain.</span>
+          </div>
+        </div>
+
+        <div className="intro-content">
+          <span className="section-label">QUI SOMMES-NOUS ?</span>
+
+          <h2>
+            L'éducation et les langues au service du développement.
+          </h2>
+
+          <p>
+            ANGLOPHONY DRC est une organisation engagée dans la promotion
+            de l'éducation, de l'apprentissage des langues et du
+            développement des compétences.
+          </p>
+
+          <p>
+            Nous accompagnons les enfants, les jeunes et les adultes à
+            travers des formations adaptées, des activités éducatives et
+            des méthodes d'apprentissage pratiques.
+          </p>
+
+          <Link href="#formations" className="text-link">
+            Découvrir nos activités →
           </Link>
         </div>
       </section>
 
-      <header className="sticky top-0 z-50 bg-[#071b43] border-b border-blue-900/50 shadow-md">
-        <div className="
-          max-w-[1240px]
-          mx-auto
-          px-6
-          py-5
-          flex
-          items-center
-          gap-4
-        ">
-          <Image
-  src="/images/anglophony.png"
-  width={55}
-  height={55}
-  alt="ANGLOPHONY DRC School"
-/>
+      {/* ==================================
+          FORMATIONS EN LANGUES
+      ================================== */}
 
-          <div>
-            <h1 className="
-              text-xl
-              font-black
-              text-white
-              tracking-tight
-            ">
-              ANGLO <span className="text-[#ed1c24]">PHONY DRC</span>
-            </h1>
+      <section className="activities-section" id="formations">
+        <div className="section-heading">
+          <span className="section-label">NOS FORMATIONS</span>
 
-            <p className="
-              text-[#174ea6]
-              text-xs
-              font-bold
-              uppercase
-              tracking-widest
-            ">
-              DRC School — Académie d'Anglais Professionnel & Général
-            </p>
+          <h2>Découvrez nos programmes linguistiques</h2>
+
+          <p>
+            Des formations adaptées à différents âges et niveaux pour
+            développer vos compétences linguistiques.
+          </p>
+        </div>
+
+        <div className="activities-grid">
+          {languageActivities.map((activity, index) => (
+            <article className="activity-card" key={activity.title}>
+              <div className="activity-image">
+                <img src={activity.image} alt={activity.title} />
+
+                <span className="activity-number">
+                  0{index + 1}
+                </span>
+              </div>
+
+              <div className="activity-content">
+                <span className="activity-category">
+                  {activity.category}
+                </span>
+
+                <h3>{activity.title}</h3>
+
+                <p>{activity.description}</p>
+
+                <Link href={activity.link} className="card-link">
+                  En savoir plus →
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* ==================================
+          HERO 2 : INFORMATIQUE
+      ================================== */}
+
+      <section
+        className="hero computer-hero"
+        style={{
+          backgroundImage:
+            "linear-gradient(90deg, rgba(4, 18, 48, 0.90), rgba(4, 18, 48, 0.25)), url('/images/informatique.png')",
+        }}
+        id="informatique"
+      >
+        <div className="hero-content">
+          <span className="hero-label">
+            ANGLOPHONY DRC · DIGITAL SKILLS
+          </span>
+
+          <h1>
+            Le numérique pour
+            <span> construire l'avenir.</span>
+          </h1>
+
+          <p>
+            Développez vos compétences en informatique bureautique,
+            programmation et développement logiciel grâce à une
+            formation pratique et progressive.
+          </p>
+
+          <div className="hero-buttons">
+            <Link
+              href="#formations-informatiques"
+              className="primary-button"
+            >
+              Explorer les formations
+            </Link>
+
+            <Link href="#contact" className="secondary-button">
+              Nous contacter
+            </Link>
+          </div>
+
+          <div className="hero-stat">
+            <strong>INFORMATIQUE · TECHNOLOGIE · INNOVATION</strong>
+            <span>Apprendre le numérique, créer des solutions.</span>
           </div>
         </div>
-      </header>
+      </section>
 
-      
-      <main>
-        <section className="
-          min-h-[calc(100vh-90px)]
-          bg-[#071b43]
-          flex
-          items-center
-        ">
-          <div className="
-            max-w-[1240px]
-            mx-auto
-            px-6
-            py-12
-            grid
-            md:grid-cols-2
-            gap-12
-            items-center
-          ">
-            {/* TEXTE */}
-            <div>
-              <h2 className="
-                text-4xl
-                font-extrabold
-                text-white
-                leading-tight
-              ">
-                Parlez Anglais Comme un
+      {/* ==================================
+          PRESENTATION INFORMATIQUE
+      ================================== */}
 
-                <span className="text-[#ed1c24]">
-                  {" "}Américain
-                </span>
-              </h2>
+      <section className="intro-section">
+        <div className="intro-image">
+          <img
+            src="/images/center.jpeg"
+            alt="Formation en informatique et compétences numériques"
+          />
 
-              <p className="
-                text-slate-200
-                text-base
-                mt-4
-                leading-relaxed
-              ">
-                Notre parcours d'excellence est structuré en <strong className="text-white">2 niveaux progressifs</strong>. Grâce à notre méthode d'immersion ciblée, nous vous garantissons d'acquérir une aisance totale et naturelle en anglais au terme de votre formation.
-              </p>
-
-              <div className="mt-6 space-y-2 text-white font-medium text-sm">
-                <p>✅ Inscription obligatoire : 20 USD (une seule fois)</p>
-                <p>✅ Tarif mensuel : 50 USD / mois</p>
-                <p>✅ Parcours structuré en 2 Niveaux d'excellence</p>
-                <p>✅ Garantie de maîtrise totale (Niveau "American Native")</p>
-              </div>
-
-              <div className="
-                mt-6
-                bg-white/10
-                border-l-4
-                border-[#ed1c24]
-                p-4
-                rounded-r-lg
-              ">
-                <p className="text-white text-base font-extrabold">
-                  💳 Total initial à régler : <span className="text-yellow-300">70 USD</span>
-                </p>
-                <p className="text-slate-300 text-xs mt-1">
-                  (Comprenant 20$ de frais d'inscription + 50$ pour votre premier mois de cours)
-                </p>
-              </div>
-            </div>
-
-            {/* FORMULAIRE / OPTION D'ACCÈS */}
-            <div className="
-              bg-white
-              rounded-2xl
-              p-8
-              shadow-2xl
-              border
-              border-slate-100
-            ">
-              <h2 className="
-                text-3xl
-                font-bold
-                text-[#071b43]
-                text-center
-                mb-2
-              ">
-                Commencer la Formation
-              </h2>
-
-              <p className="text-center text-sm text-slate-500 mb-6">
-                Réglez vos frais pour démarrer votre apprentissage immédiatement.
-              </p>
-
-              <div className="space-y-4 mb-6 bg-slate-50 p-4 rounded-xl border border-slate-200">
-                <div className="flex justify-between items-center text-sm">
-                  <span className="text-slate-600 font-semibold">Frais d'inscription :</span>
-                  <span className="font-bold text-[#071b43]">20 USD</span>
-                </div>
-                <div className="flex justify-between items-center text-sm">
-                  <span className="text-slate-600 font-semibold">Frais du 1er mois :</span>
-                  <span className="font-bold text-[#071b43]">50 USD</span>
-                </div>
-                <div className="border-t border-slate-300 pt-2 flex justify-between items-center font-extrabold text-base">
-                  <span className="text-[#071b43]">Total au démarrage :</span>
-                  <span className="text-[#ed1c24]">70 USD</span>
-                </div>
-              </div>
-
-              <div className="space-y-4">
-                <Link
-                  href="/register"
-                  className="
-                    block
-                    w-full
-                    text-center
-                    bg-[#ed1c24]
-                    text-white
-                    font-bold
-                    py-4
-                    rounded-lg
-                    hover:bg-[#c9151d]
-                    transition
-                    shadow-md
-                  "
-                >
-                   S'inscrire toi maintenant
-                </Link>
-
-                <Link
-                  href="/auth/signin"
-                  className="
-                    block
-                    w-full
-                    text-center
-                    bg-[#174ea6]
-                    text-white
-                    font-bold
-                    py-4
-                    rounded-lg
-                    hover:bg-[#071b43]
-                    transition
-                    shadow-md
-                  "
-                >
-                  Se connecter (Étudiant déjà inscrit)
-                </Link>
-
-                <p className="text-center text-xs text-slate-500 mt-4">
-                  Choisissez une option pour accéder à la plateforme d'apprentissage.
-                </p>
-              </div>
-            </div>
+          <div className="image-caption">
+            <strong>COMPÉTENCES NUMÉRIQUES</strong>
+            <span>La technologie au service de l'apprentissage.</span>
           </div>
-        </section>
+        </div>
 
-        {/* ================= STATISTIQUES ================= */}
-        <section className="
-          bg-slate-50
-          border-y
-          border-slate-200
-          py-20
-        ">
-          <div className="
-            max-w-[1240px]
-            mx-auto
-            px-6
-          ">
-            <div className="
-              grid
-              grid-cols-2
-              md:grid-cols-4
-              gap-10
-              text-center
-            ">
-              <div>
-                <h2 className="
-                  text-5xl
-                  font-black
-                  text-[#071b43]
-                ">
-                  2 Niveaux
-                </h2>
-                <p className="
-                  mt-3
-                  text-slate-600
-                  font-semibold
-                ">
-                  Parcours Structuré
-                </p>
-              </div>
+        <div className="intro-content">
+          <span className="section-label">
+            INFORMATIQUE & PROGRAMMATION
+          </span>
 
-              <div>
-                <h2 className="
-                  text-5xl
-                  font-black
-                  text-[#071b43]
-                ">
-                  500+
-                </h2>
-                <p className="
-                  mt-3
-                  text-slate-600
-                  font-semibold
-                ">
-                  Étudiants Formés
-                </p>
-              </div>
+          <h2>
+            Préparez-vous aux opportunités du monde numérique.
+          </h2>
 
-              <div>
-                <h2 className="
-                  text-5xl
-                  font-black
-                  text-[#071b43]
-                ">
-                  100%
-                </h2>
-                <p className="
-                  mt-3
-                  text-slate-600
-                  font-semibold
-                ">
-                  Immersion & Pratique
-                </p>
-              </div>
+          <p>
+            ANGLOPHONY DRC encourage également l'acquisition des
+            compétences informatiques indispensables dans le monde
+            académique et professionnel.
+          </p>
 
-              <div>
-                <h2 className="
-                  text-5xl
-                  font-black
-                  text-[#071b43]
-                ">
-                  Garantie
-                </h2>
-                <p className="
-                  mt-3
-                  text-slate-600
-                  font-semibold
-                ">
-                  Niveau Américain Natif
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
+          <p>
+            Nos programmes permettent aux apprenants de maîtriser les
+            outils bureautiques, de comprendre la programmation et de
+            développer des solutions numériques.
+          </p>
 
-        {/* ================= COMMENT FONCTIONNE LE PARCOURS EN 2 NIVEAUX ================= */}
-        <section
-          id="formations"
-          className="
-            bg-white
-            py-20
-          "
-        >
-          <div className="
-            max-w-[1240px]
-            mx-auto
-            px-6
-          ">
-            <div className="
-              text-center
-              mb-16
-            ">
-              <h2 className="
-                text-4xl
-                font-extrabold
-                text-[#071b43]
-              ">
-                Notre Méthode Progressive en 2 Niveaux
-              </h2>
+          <Link
+            href="#formations-informatiques"
+            className="text-link"
+          >
+            Voir les formations informatiques →
+          </Link>
+        </div>
+      </section>
 
-              <p className="
-                text-slate-600
-                mt-4
-                text-lg
-              ">
-                Un apprentissage intelligent conçu pour vous amérer pas à pas vers une maîtrise totale.
-              </p>
-            </div>
+      {/* ==================================
+          FORMATIONS INFORMATIQUES
+      ================================== */}
 
-            <div className="
-              grid
-              md:grid-cols-2
-              gap-8
-              max-w-4xl
-              mx-auto
-            ">
-              <div className="
-                bg-[#071b43]
-                rounded-xl
-                p-8
-                text-white
-                shadow-lg
-                border-b-4
-                border-[#ed1c24]
-                hover:-translate-y-2
-                transition
-              ">
-                <span className="text-xs font-bold uppercase tracking-widest text-[#ed1c24] bg-white/10 px-3 py-1 rounded">
-                  Premier Niveau
-                </span>
-                <h3 className="
-                  text-2xl
-                  font-bold
-                  text-white
-                  mt-4
-                  mb-3
-                ">
-                  Fondations & Immersion Guidée
-                </h3>
-
-                <p className="
-                  text-slate-300
-                  text-sm
-                  leading-relaxed
-                ">
-                  Idéal pour débuter. Ce niveau intègre <strong>beaucoup d'anglais et un peu de français</strong> pour vous permettre d'assimiler les bases en toute confiance et éliminer le blocage initial de la prise de parole.
-                </p>
-              </div>
-
-              <div className="
-                bg-[#071b43]
-                rounded-xl
-                p-8
-                text-white
-                shadow-lg
-                border-b-4
-                border-[#174ea6]
-                hover:-translate-y-2
-                transition
-              ">
-                <span className="text-xs font-bold uppercase tracking-widest text-[#174ea6] bg-white/10 px-3 py-1 rounded">
-                  Deuxième Niveau
-                </span>
-                <h3 className="
-                  text-2xl
-                  font-bold
-                  text-white
-                  mt-4
-                  mb-3
-                ">
-                  Perfectionnement & Maîtrise Avancée
-                </h3>
-
-                <p className="
-                  text-slate-300
-                  text-sm
-                  leading-relaxed
-                ">
-                  L'étape supérieure. Ce niveau propose <strong>beaucoup d'anglais et moins de français</strong>, basculant vers une fluidité professionnelle et une élocution naturelle digne d'un natif américain.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ================= POURQUOI NOUS ================= */}
-        <section
-          id="pourquoi"
-          className="
-            bg-slate-100
-            py-20
-          "
-        >
-          <div className="
-            max-w-[1240px]
-            mx-auto
-            px-6
-          ">
-            <div className="
-              text-center
-              mb-16
-            ">
-              <h2 className="
-                text-4xl
-                font-extrabold
-                text-[#071b43]
-              ">
-                Pourquoi choisir ANGLOPHONY DRC ?
-              </h2>
-
-              <p className="
-                text-slate-600
-                mt-5
-                text-lg
-              ">
-                La garantie de résultats concrets pour transformer votre avenir professionnel et personnel.
-              </p>
-            </div>
-
-            <div className="
-              grid
-              md:grid-cols-3
-              gap-8
-            ">
-              <div className="
-                bg-white
-                rounded-xl
-                border-t-4
-                border-[#ed1c24]
-                shadow-md
-                p-8
-              ">
-                <h3 className="
-                  text-2xl
-                  font-bold
-                  text-[#071b43]
-                  mb-4
-                ">
-                  Progression garantie
-                </h3>
-
-                <p className="
-                  text-slate-600
-                  leading-8
-                ">
-                  En terminant nos deux niveaux, vous parlez et pensez en anglais avec la précision d'un Américain natif.
-                </p>
-              </div>
-
-              <div className="
-                bg-white
-                rounded-xl
-                border-t-4
-                border-[#174ea6]
-                shadow-md
-                p-8
-              ">
-                <h3 className="
-                  text-2xl
-                  font-bold
-                  text-[#071b43]
-                  mb-4
-                ">
-                  Mentorat personnalisé
-                </h3>
-
-                <p className="
-                  text-slate-600
-                  leading-8
-                ">
-                  Bénéficiez d'un suivi rigoureux de votre prononciation et de votre élocution à chaque étape par des formateurs experts.
-                </p>
-              </div>
-
-              <div className="
-                bg-white
-                rounded-xl
-                border-t-4
-                border-[#071b43]
-                shadow-md
-                p-8
-              ">
-                <h3 className="
-                  text-2xl
-                  font-bold
-                  text-[#071b43]
-                  mb-4
-                ">
-                  Certificat d'Anglais
-                </h3>
-
-                <p className="
-                  text-slate-600
-                  leading-8
-                ">
-                  Obtenez une certification reconnue validant vos compétences linguistiques à l'issue de votre formation.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ================= CTA ================= */}
-        <section className="
-          bg-[#ed1c24]
-          text-white
-          py-24
-        ">
-          <div className="
-            max-w-5xl
-            mx-auto
-            px-6
-            text-center
-          ">
-            <h2 className="
-              text-5xl
-              font-extrabold
-              mb-6
-            ">
-              Prêt à devenir bilingue comme un Américain ?
-            </h2>
-
-            <p className="
-              text-xl
-              text-slate-100
-              mb-10
-            ">
-              Réglez vos frais d'inscription (20 USD) et votre premier mois (50 USD) pour intégrer dès aujourd'hui le Premier Niveau.
-            </p>
-
-            <div className="flex justify-center mt-8">
-              <Link
-                href="/register"
-                className="
-                  bg-[#071b43]
-                  text-white
-                  px-10
-                  py-4
-                  rounded-lg
-                  font-bold
-                  hover:bg-[#174ea6]
-                  transition
-                  shadow-xl
-                "
-              >
-                Payer les 70 USD & Commencer
-              </Link>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      {/* ================= FOOTER ================= */}
-      <footer
-        id="contact"
-        className="
-          bg-[#071b43]
-          text-white
-          border-t
-          border-slate-800
-        "
+      <section
+        className="activities-section"
+        id="formations-informatiques"
       >
-        <div className="
-          max-w-[1240px]
-          mx-auto
-          px-6
-          py-16
-        ">
-          <div className="
-            grid
-            md:grid-cols-3
-            gap-12
-          ">
-            {/* LOGO & PRESENTATION */}
-            <div>
-              <div className="
-                flex
-                items-center
-                gap-3
-                mb-5
-              ">
-               <Image
-  src="/images/anglophony.png"
-  width={55}
-  height={55}
-  alt="ANGLOPHONY DRC School"
-/>
+        <div className="section-heading">
+          <span className="section-label">
+            NOS FORMATIONS NUMÉRIQUES
+          </span>
 
-                <h2 className="
-                  text-2xl
-                  font-black
-                  text-white
-                ">
-                  ANGLO <span className="text-[#ed1c24]">PHONY DRC</span>
-                </h2>
+          <h2>Développez vos compétences informatiques</h2>
+
+          <p>
+            Des connaissances pratiques pour étudier, travailler et
+            innover dans un environnement numérique.
+          </p>
+        </div>
+
+        <div className="activities-grid">
+          {computerActivities.map((activity, index) => (
+            <article className="activity-card" key={activity.title}>
+              <div className="activity-image">
+                <img src={activity.image} alt={activity.title} />
+
+                <span className="activity-number">
+                  0{index + 1}
+                </span>
               </div>
 
-              <p className="
-                text-slate-300
-                leading-8
-              ">
-                Centre d'excellence pour l'apprentissage de la langue anglaise en RDC. Votre passerelle vers une maîtrise de type natif américain.
-              </p>
-            </div>
+              <div className="activity-content">
+                <span className="activity-category">
+                  {activity.category}
+                </span>
 
-            {/* NAVIGATION */}
-            <div>
-              <h3 className="
-                text-xl
-                font-bold
-                text-white
-                mb-6
-                border-b
-                border-[#ed1c24]
-                pb-2
-                inline-block
-              ">
-                Navigation
-              </h3>
+                <h3>{activity.title}</h3>
 
-              <ul className="
-                space-y-3
-                text-slate-300
-              ">
-                <li>
-                  <a href="#" className="hover:text-[#ed1c24] transition">
-                    Accueil
-                  </a>
-                </li>
-                <li>
-                  <a href="#formations" className="hover:text-[#ed1c24] transition">
-                    Les 2 Niveaux
-                  </a>
-                </li>
-                <li>
-                  <a href="#pourquoi" className="hover:text-[#ed1c24] transition">
-                    Pourquoi nous ?
-                  </a>
-                </li>
-                <li>
-                  <a href="#contact" className="hover:text-[#ed1c24] transition">
-                    Contact
-                  </a>
-                </li>
-              </ul>
-            </div>
+                <p>{activity.description}</p>
 
-            {/* CONTACT */}
-            <div>
-              <h3 className="
-                text-xl
-                font-bold
-                text-white
-                mb-6
-                border-b
-                border-[#ed1c24]
-                pb-2
-                inline-block
-              ">
-                Contact
-              </h3>
-
-              <p className="mb-3 text-slate-300">
-                📱 WhatsApp : +243 990422260
-              </p>
-
-              <p className="mb-3 text-slate-300">
-                ✉ clovisanglo@gmail.com
-              </p>
-
-              <p className="text-slate-300">
-                📍 République Démocratique du Congo
-              </p>
-
-              <div className="
-                flex
-                gap-5
-                mt-8
-                text-2xl
-              ">
-                <a href="#" className="hover:text-[#ed1c24] transition">🌐</a>
-                <a href="#" className="hover:text-[#ed1c24] transition">📘</a>
-                <a href="#" className="hover:text-[#ed1c24] transition">📸</a>
-                <a href="#" className="hover:text-[#ed1c24] transition">💼</a>
-                <a href="#" className="hover:text-emerald-400 transition">💬</a>
+                <Link href={activity.link} className="card-link">
+                  En savoir plus →
+                </Link>
               </div>
-            </div>
-          </div>
+            </article>
+          ))}
+        </div>
+      </section>
 
-          <div className="
-            border-t
-            border-slate-800
-            mt-14
-            pt-8
-            text-center
-            text-slate-400
-            text-sm
-          ">
-            © {new Date().getFullYear()} ANGLOPHONY DRC School — Tous droits réservés.
-          </div>
+      {/* ==================================
+          CTA
+      ================================== */}
+
+      <section className="cta-section">
+        <span className="section-label">REJOIGNEZ-NOUS</span>
+
+        <h2>Prêt à développer vos compétences ?</h2>
+
+        <p>
+          Faites le premier pas vers votre avenir grâce à nos formations
+          en langues et en informatique.
+        </p>
+
+        <Link href="#contact" className="cta-button">
+          Commencer maintenant →
+        </Link>
+      </section>
+
+      {/* ==================================
+          FOOTER
+      ================================== */}
+
+      <footer className="footer" id="contact">
+        <div className="footer-brand">
+          <Link href="/" className="logo">
+            <span className="logo-icon">A</span>
+
+            <span>
+              ANGLOPHONY
+              <strong>DRC</strong>
+            </span>
+          </Link>
+
+          <p>
+            Ensemble pour une Anglophonie forte.
+            <br />
+            Éducation, langues et compétences numériques.
+          </p>
+        </div>
+
+        <div className="footer-links">
+          <h3>Navigation</h3>
+
+          <Link href="/">Accueil</Link>
+          <Link href="#langues">Langues</Link>
+          <Link href="#informatique">Informatique</Link>
+          <Link href="#formations">Formations</Link>
+        </div>
+
+        <div className="footer-links">
+          <h3>Contact</h3>
+
+          <a href="mailto:contact@anglophonydrc.com">
+            Envoyez-nous un email
+          </a>
+
+          <Link href="#contact">Nous contacter</Link>
+        </div>
+
+        <div className="copyright">
+          © {new Date().getFullYear()} ANGLOPHONY DRC. Tous droits réservés.
         </div>
       </footer>
-    </div>
+    </main>
   );
 }
