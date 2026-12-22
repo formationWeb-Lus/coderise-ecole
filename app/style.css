@@ -1055,3 +1055,20 @@ img {
     scroll-behavior: auto !important;
   }
 }
+
+
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.logo-image {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  border-radius: 50%;
+  flex-shrink: 0;
+}

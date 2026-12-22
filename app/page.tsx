@@ -1,8 +1,8 @@
-
 "use client";
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import "./style.css";
 
 const languageActivities = [
@@ -38,7 +38,7 @@ const computerActivities = [
     category: "OFFICE AUTOMATION",
     description:
       "Maîtrisez Word, Excel, PowerPoint et les outils numériques essentiels pour vos études et votre travail.",
-    image: "/images/center.png",
+    image: "/images/infortiqu.png",
     link: "/formations/informatique-bureautique",
   },
   {
@@ -54,7 +54,7 @@ const computerActivities = [
     category: "SOFTWARE DEVELOPMENT",
     description:
       "Découvrez la programmation et apprenez à concevoir des applications et des solutions informatiques.",
-    image: "/images/informatiqu.png",
+    image: "/images/programation.png",
     link: "/formations/developpement-logiciel",
   },
 ];
@@ -72,15 +72,22 @@ export default function HomePage() {
           NAVIGATION
       ================================== */}
 
-      <header className="navbar">
-        <Link href="/" className="logo" onClick={closeMenu}>
-          <span className="logo-icon">A</span>
-          <span>
-            ANGLOPHONY
-            <strong>DRC</strong>
-          </span>
-        </Link>
+     <header className="navbar">
+  <Link href="/" className="logo" onClick={closeMenu}>
+    <Image
+      src="/images/anglophony.png"
+      alt="Anglophony DRC"
+      width={55}
+      height={55}
+      priority
+      className="logo-image"
+    />
 
+    <span>
+      ANGLOPHONY
+      <strong>DRC</strong>
+    </span>
+  </Link>
         {/* BOUTON HAMBURGER MOBILE */}
 
         <button
@@ -140,17 +147,9 @@ export default function HomePage() {
             Rejoignez-nous
           </Link>
         </nav>
-
-        {/* BOUTON REJOIGNEZ-NOUS DESKTOP */}
-
-        <Link href="#contact" className="nav-button">
-          Rejoignez-nous
-        </Link>
       </header>
 
-      {/* ==================================
-          HERO 1 : LANGUES
-      ================================== */}
+        
 
       <section
         className="hero"
