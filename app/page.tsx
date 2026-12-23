@@ -163,7 +163,7 @@ export default function HomePage() {
           <span className="hero-label">ANGLOPHONY DRC</span>
 
           <div className="hero-buttons">
-            <Link href="#formations" className="primary-button">
+            <Link href="register" className="primary-button">
               Découvrir nos formations
             </Link>
 
