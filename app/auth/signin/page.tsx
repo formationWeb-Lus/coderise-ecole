@@ -138,7 +138,7 @@ export default function AuthPage() {
         <div className="auth-footer">
           Pas encore inscrit ?{" "}
           <button onClick={() => router.push("/register")}>
-            S'inscrire (20$ )
+            S'inscrire 
           </button>
         </div>
       </div>
