@@ -86,7 +86,7 @@ export default function AuthPage() {
           <div className="brand-logo">
             ANGLO <span>PHONY</span>
           </div>
-          <p className="brand-sub">DRC School — Académie d'Anglais</p>
+          <p className="brand-sub">DRC School — Académie d'Anglais et de l'Informatique</p>
           <h1>Connexion</h1>
           <p className="auth-subtitle">Accédez à votre espace personnel d'apprentissage</p>
         </div>

@@ -160,7 +160,7 @@ export default function RegisterPage() {
           <div className="brand-logo">
             ANGLO <span>PHONY</span>
           </div>
-          <p className="brand-sub">DRC School — Excellence & Maîtrise de l'Anglais</p>
+          <p className="brand-sub">DRC School — Excellence & Maîtrise de l'Anglais et de l'Informatique</p>
           <h1>Rejoignez l'Élite</h1>
           <p className="auth-subtitle">Votre transformation linguistique commence ici.</p>
         </div>
